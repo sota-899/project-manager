@@ -1,21 +1,55 @@
 <x-app-layout>
-    <x-slot name="header">
+   <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ $project->title }}
-            </h2>
-            <div class="flex gap-2">
-                <a href="{{ route('projects.edit', $project) }}" class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700">
-                    編集
-                </a>
-                <form method="POST" action="{{ route('projects.destroy', $project) }}" onsubmit="return confirm('このプロジェクトを削除しますか？関連するタスクもすべて消えます。')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-md text-sm hover:bg-red-700">
-                        削除
-                    </button>
-                </form>
+            <div>
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    {{ $project->title }}
+                </h2>
+                <p class="text-sm text-gray-500 mt-1">
+                    作成者: {{ $project->user->name }}
+                </p>
             </div>
+
+            @if ($project->user_id === Auth::id())
+                <div class="flex gap-2">
+                    <a href="{{ route('projects.edit', $project) }}" class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700">
+                        編集
+                    </a>
+                    <form method="POST" action="{{ route('projects.destroy', $project) }}" onsubmit="return confirm('このプロジェクトを削除しますか？関連するタスクもすべて消えます。')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-md text-sm hover:bg-red-700">
+                            削除
+                        </button>
+                    </form>
+                </div>
+            @endif
+        </div>
+    </x-slot><x-slot name="header">
+        <div class="flex justify-between items-center">
+            <div>
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    {{ $project->title }}
+                </h2>
+                <p class="text-sm text-gray-500 mt-1">
+                    作成者: {{ $project->user->name }}
+                </p>
+            </div>
+
+            @if ($project->user_id === Auth::id())
+                <div class="flex gap-2">
+                    <a href="{{ route('projects.edit', $project) }}" class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700">
+                        編集
+                    </a>
+                    <form method="POST" action="{{ route('projects.destroy', $project) }}" onsubmit="return confirm('このプロジェクトを削除しますか？関連するタスクもすべて消えます。')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-md text-sm hover:bg-red-700">
+                            削除
+                        </button>
+                    </form>
+                </div>
+            @endif
         </div>
     </x-slot>
 

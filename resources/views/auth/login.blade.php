@@ -44,4 +44,9 @@
             </x-primary-button>
         </div>
     </form>
+    <div class="mt-4 text-center">
+        <a href="{{ route('register') }}" class="underline text-sm text-gray-600 hover:text-gray-900">
+            アカウントをお持ちでない方はこちら（新規登録）
+        </a>
+    </div>
 </x-guest-layout>
